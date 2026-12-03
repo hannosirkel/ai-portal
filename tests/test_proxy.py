@@ -197,8 +197,14 @@ class ChatProxyTests(unittest.IsolatedAsyncioTestCase):
             proxy = ChatProxy("http://librechat:3080", client=client)
             response = await proxy.forward(self.request(path="/chat/"))
             csp = response.headers["content-security-policy"]
-            self.assertIn("'sha256-ApRfxd0rLedfnw6ZDBJ3VtMvEqlMCVS8OkY8rahs7+Q='", csp)
-            self.assertIn("'sha256-oWye3rCVXoUhqUJ9AiI+/t+rzdB/PSKIhkv0zyf495w='", csp)
+            for digest in (
+                "eY3giGmso9iXfkhq9VU9cNk9v1c39+4wFYMnrK4mlKY=",
+                "icb7y9/DpxAnmytzB6HgDPNxSJEbxMLmf79rhnf6BJg=",
+                "Ttq98e2eaZhfBWQrwbKd6NWnI6OAwf3zlO9aE8Te/nc=",
+                "sMQzcjM+wJzIhjvBahQAKC4O24g/n1LZ4d+R1KkOGS8=",
+            ):
+                self.assertIn(f"'sha256-{digest}'", csp)
+            self.assertNotIn("ApRfxd0rLedfnw6ZDBJ3VtMvEqlMCVS8OkY8rahs7+Q=", csp)
             self.assertNotIn(
                 "'unsafe-inline'", csp.split("script-src", 1)[1].split(";", 1)[0]
             )

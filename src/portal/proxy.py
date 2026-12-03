@@ -161,7 +161,7 @@ class ChatProxy:
         path = request.scope["path"]
         raw_path = request.scope.get("raw_path", path.encode("utf-8"))
         query = request.scope.get("query_string", b"")
-        # LibreChat v0.8.7 serves assets and APIs at its root. Its generated
+        # LibreChat v0.8.9 serves assets and APIs at its root. Its generated
         # HTML uses <base href="/chat/"> for the browser-facing path.
         target = self.origin + (raw_path[5:].decode("ascii") or "/")
         if query:
@@ -189,11 +189,15 @@ class ChatProxy:
             if _safe_response_header(name.decode("latin-1").lower(), response_tokens)
         ]
         response.headers["Content-Security-Policy"] = (
-            # The pinned LibreChat v0.8.7 image emits two stable inline startup
+            # The pinned LibreChat v0.8.9 image emits four stable inline startup
             # scripts. Permit their exact hashes without allowing arbitrary inline JS.
+            # One is its footer bootstrap, whose text follows CUSTOM_FOOTER and
+            # interface.landingFooter: recompute the hashes when either changes.
             "default-src 'self'; script-src 'self' "
-            "'sha256-ApRfxd0rLedfnw6ZDBJ3VtMvEqlMCVS8OkY8rahs7+Q=' "
-            "'sha256-oWye3rCVXoUhqUJ9AiI+/t+rzdB/PSKIhkv0zyf495w='; "
+            "'sha256-eY3giGmso9iXfkhq9VU9cNk9v1c39+4wFYMnrK4mlKY=' "
+            "'sha256-icb7y9/DpxAnmytzB6HgDPNxSJEbxMLmf79rhnf6BJg=' "
+            "'sha256-Ttq98e2eaZhfBWQrwbKd6NWnI6OAwf3zlO9aE8Te/nc=' "
+            "'sha256-sMQzcjM+wJzIhjvBahQAKC4O24g/n1LZ4d+R1KkOGS8='; "
             "style-src 'self' 'unsafe-inline'; "
             "img-src 'self' data: blob: https:; font-src 'self' data:; "
             "connect-src 'self' wss:; object-src 'none'; base-uri 'self'; "

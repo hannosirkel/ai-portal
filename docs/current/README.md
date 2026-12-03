@@ -32,9 +32,10 @@ proxy strips the public `/chat` prefix before forwarding to LibreChat, which
 serves its assets and APIs at root. Authorized GET and HEAD requests to
 `/chat` or `/chat/` redirect to `/chat/c/new`, preserving query parameters, so
 login returns and launcher visits enter an explicit conversation route.
-Its chat CSP allows only the two inline
-bootstrap script hashes from the pinned LibreChat image; review the hashes when
-that image changes. Only LibreChat's API receives browser bearer tokens;
+Its chat CSP allows only the four inline
+bootstrap script hashes that the pinned LibreChat v0.8.9 image serves under the
+deployed configuration; recompute them from a served `/chat/c/new` page when
+the image, `CUSTOM_FOOTER`, or `interface.landingFooter` changes. Only LibreChat's API receives browser bearer tokens;
 other chat paths and identity headers remain stripped before forwarding.
 The proxy replaces client-supplied forwarding headers with its fixed HTTPS
 scheme indicator so LibreChat can issue a Secure OIDC session cookie across the
