@@ -18,15 +18,17 @@ jobs:
     runs-on: ubuntu-26.04
     steps:
       - name: Check out repository
+        # actions/checkout v7.0.1
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
       - name: Set up Python
-        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+        # actions/setup-python v7.1.0
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
-          python-version: '3.13'
+          python-version: '3.15'
       - name: Install project and pinned Ruff
-        run: python -m pip install . ruff==0.16.4
+        run: python -m pip install . ruff==0.17.6
       - name: Lint Python
         run: ruff check .
       - name: Check Python formatting
@@ -71,15 +73,15 @@ jobs:
           persist-credentials: false
 
       - name: Set up Python
-        # actions/setup-python v7.0.0
-        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+        # actions/setup-python v7.1.0
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
-          python-version: '3.13'
+          python-version: '3.15'
 
       - name: Lint workflows with zizmor
         run: |
           set -euo pipefail
-          python -m pip install zizmor==1.29.0
+          python -m pip install zizmor==1.33.1
           zizmor --no-progress .github/workflows/
 
   documentation:
@@ -93,8 +95,8 @@ jobs:
           persist-credentials: false
 
       - name: Check layout
-        # DavidAnson/markdownlint-cli2-action v24.2.0
-        uses: DavidAnson/markdownlint-cli2-action@21c1be1b93ad9ed58fa840aacc3f279cde2a72ff
+        # DavidAnson/markdownlint-cli2-action v25.1.0
+        uses: DavidAnson/markdownlint-cli2-action@3ce8f712b5d8f31acd8e201be6d97e3d2bb23eb7
         with:
           globs: '**/*.md'
 
