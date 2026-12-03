@@ -20,8 +20,8 @@ jobs:
         with:
           persist-credentials: false
       - name: Set up Buildx
-        # docker/setup-buildx-action v4.3.0
-        uses: docker/setup-buildx-action@37fe631027851001ddb9b187196cc803df7f5f0e
+        # docker/setup-buildx-action v4.4.1
+        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069
       - name: Build local image
         run: docker buildx build --platform linux/amd64 --load --tag ai-portal:smoke .
       - name: Start non-root portal and check readiness
@@ -64,8 +64,8 @@ jobs:
           ref: ${{ github.sha }}
           persist-credentials: false
       - name: Set up Buildx
-        # docker/setup-buildx-action v4.3.0
-        uses: docker/setup-buildx-action@37fe631027851001ddb9b187196cc803df7f5f0e
+        # docker/setup-buildx-action v4.4.1
+        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069
       - name: Authenticate to GHCR
         env:
           GHCR_TOKEN: ${{ github.token }}
